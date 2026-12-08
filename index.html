@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Практикалық нұсқаулық: Деректер файлын құру (3-нұсқа)</title>
+<style>
+:root{--p:#1e3a8a;--bd:#e2e8f0;--mu:#475569}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.5;padding:24px}
+.c{max-width:1100px;margin:0 auto}
+header{background:linear-gradient(135deg,#1e3a8a,#0f172a);color:#fff;padding:28px;border-radius:14px;margin-bottom:22px}
+header p{color:#cbd5e1;margin-top:8px}
+.b{display:inline-block;background:rgba(255,255,255,.15);border-radius:99px;padding:4px 12px;font-size:.82rem;margin:0 6px 10px 0}
+h1{font-size:1.9rem}
+.pair{background:#eff6ff;border-left:6px solid #2563eb;border-radius:8px;padding:12px 18px;margin:20px 0 12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#1e40af;font-weight:700}
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:20px;margin-bottom:16px}
+.h{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--bd);padding-bottom:10px;margin-bottom:12px}
+.n{background:var(--p);color:#fff;border-radius:9px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.h h3{flex:1;font-size:1.05rem}
+.sc{background:#e0f2fe;color:#0369a1;font-weight:700;font-size:.85rem;padding:3px 10px;border-radius:8px}
+.card p,.card li{font-size:.92rem}
+.card ol{margin:8px 0 8px 22px}
+.ok{background:#f0fdf4;border-left:4px solid #10b981;color:#166534;padding:9px 13px;border-radius:7px;margin:10px 0;font-size:.88rem}
+.wr{background:#fffbeb;border-left:4px solid #f59e0b;color:#92400e;padding:9px 13px;border-radius:7px;margin:10px 0;font-size:.88rem}
+details{margin-top:8px;font-size:.88rem;color:var(--mu)}
+summary{cursor:pointer;font-weight:600}
+code{background:#0f172a;color:#38bdf8;padding:1px 6px;border-radius:4px;font-size:.85em}
+pre{background:#0f172a;color:#38bdf8;padding:12px;border-radius:8px;overflow-x:auto;font-size:.85rem;margin:8px 0;white-space:pre}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:8px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--bd)}
+th{background:#f1f5f9}
+footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px 0;border-top:1px solid var(--bd);margin-top:28px}
+li input{margin-right:6px}
+</style>
+</head>
+<body>
+<div class="c">
+<header>
+  <span class="b">⏱ 1 пара (90 мин)</span><span class="b">🎯 6 тапсырма (100 балл)</span><span class="b">Cisco Packet Tracer</span>
+  <h1>Деректер файлын құру (3-нұсқа)</h1>
+  <p>Деректер файлдарын құру және жариялау: HTML файлдар SRV-DATA сервері арқылы HTTP-де жарияланады, DNS аттары беріледі, қолжеткізу ACL-мен шектеледі. Студент желіні және файлдарды өзі құрады, үлгі беріледі, нәтижені дәлелдейді.</p>
+</header>
+<div class="card">
+  <div class="h"><div class="n">⚠️</div><h3>Жұмыс ережесі</h3></div>
+  <div class="wr">Кодтағы &lt;…&gt; орнына өз мәндеріңізді қойыңыз. Әр тапсырмада кемінде 3 команданың (немесе әрекеттің) мағынасын ауызша түсіндіріңіз. «Дәлел» скриншоты болмаса, балл қойылмайды. Packet Tracer-дің кейбір нұсқаларында HTTP файл менеджері шектеулі болуы мүмкін: бұл жағдайда index.html өңдеуімен шектеліңіз.</div>
+</div>
+<div class="card">
+  <div class="h"><div class="n">🗺️</div><h3>Топология сұлбасы</h3></div>
+  <svg viewBox="0 0 910 430" width="100%" role="img" aria-label="Топология сұлбасы" style="max-width:910px;display:block;margin:0 auto;font-family:Arial,sans-serif"><rect x="100" y="30" width="225" height="215" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="6 4"/><text x="110" y="48" font-size="12" font-weight="700" fill="#1d4ed8">LAN-Staff</text><rect x="570" y="30" width="240" height="215" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="6 4"/><text x="580" y="48" font-size="12" font-weight="700" fill="#1d4ed8">LAN-Guest</text><rect x="370" y="290" width="185" height="125" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="6 4"/><text x="378" y="308" font-size="12" font-weight="700" fill="#1d4ed8">Server-LAN</text><line x1="160" y1="100" x2="220" y2="175" stroke="#1e3a8a" stroke-width="3"/><line x1="270" y1="100" x2="270" y2="175" stroke="#1e3a8a" stroke-width="3"/><line x1="300" y1="200" x2="400" y2="200" stroke="#1e3a8a" stroke-width="3"/><line x1="520" y1="200" x2="620" y2="200" stroke="#1e3a8a" stroke-width="3"/><line x1="630" y1="100" x2="650" y2="175" stroke="#1e3a8a" stroke-width="3"/><line x1="740" y1="100" x2="700" y2="175" stroke="#1e3a8a" stroke-width="3"/><line x1="460" y1="240" x2="460" y2="330" stroke="#dc2626" stroke-width="3" stroke-dasharray="9 5"/><rect x="120" y="60" width="80" height="40" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/><text x="160.0" y="79.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">PC-S1</text><text x="160.0" y="93.0" text-anchor="middle" font-size="10" fill="#475569">Staff</text><rect x="230" y="60" width="80" height="40" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/><text x="270.0" y="79.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">PC-S2</text><text x="270.0" y="93.0" text-anchor="middle" font-size="10" fill="#475569">Staff</text><rect x="190" y="175" width="110" height="50" rx="9" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/><text x="245.0" y="199.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">SW1</text><text x="245.0" y="213.0" text-anchor="middle" font-size="10" fill="#475569">2960</text><rect x="400" y="160" width="120" height="80" rx="9" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/><text x="460.0" y="199.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">R1</text><text x="460.0" y="213.0" text-anchor="middle" font-size="10" fill="#475569">Cisco 2911</text><rect x="590" y="60" width="80" height="40" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/><text x="630.0" y="79.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">PC-G1</text><text x="630.0" y="93.0" text-anchor="middle" font-size="10" fill="#475569">Guest</text><rect x="700" y="60" width="80" height="40" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/><text x="740.0" y="79.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">PC-G2</text><text x="740.0" y="93.0" text-anchor="middle" font-size="10" fill="#475569">Guest</text><rect x="620" y="175" width="110" height="50" rx="9" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/><text x="675.0" y="199.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">SW2</text><text x="675.0" y="213.0" text-anchor="middle" font-size="10" fill="#475569">2960</text><rect x="390" y="330" width="140" height="55" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/><text x="460.0" y="356.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">SRV-DATA</text><text x="460.0" y="370.5" text-anchor="middle" font-size="10" fill="#475569">HTTP · DNS · FTP</text><text x="318" y="192" text-anchor="middle" font-size="10" fill="#334155">Gi0/1</text><text x="382" y="192" text-anchor="middle" font-size="10" fill="#334155">G0/0</text><text x="538" y="192" text-anchor="middle" font-size="10" fill="#334155">G0/1</text><text x="602" y="192" text-anchor="middle" font-size="10" fill="#334155">Gi0/1</text><text x="468" y="262" text-anchor="start" font-size="10" fill="#334155">G0/2</text><text x="468" y="322" text-anchor="start" font-size="10" fill="#334155">Fa0</text></svg>
+  <p style="margin-top:10px"><strong style="color:#1e3a8a">━ Straight-through</strong> &nbsp;&nbsp; <strong style="color:#dc2626">╍ Cross-over</strong> (R1 ↔ SRV-DATA). Үзік сызықты аймақтар: бөлек желілер.</p>
+  <div class="wr">IP-адрестерді өзіңіз есептейсіз. Блок: <code>172.25.9.0/24</code>. LAN-Staff: 20 хост, LAN-Guest: 12 хост, Server-LAN: 1 сервер және шлюз. Деректер порталы бір SRV-DATA серверінде жұмыс істейді: файлдар HTTP арқылы жарияланады, аттар DNS арқылы шешіледі.</div>
+</div>
+<div class="card">
+  <div class="h"><div class="n">1</div><h3>Желіні құру және адрестеу (10 мин)</h3><div class="sc">15 балл</div></div>
+  <p>Сұлба бойынша желіні нөлден жинап, үш желіні есептеңіз.</p>
+  <ol><li><input type="checkbox">Құрылғыларды қосып, кабель түрін таңдаңыз (R1 ↔ сервер арасында қайсысы?).</li><li><input type="checkbox">Үш желіні VLSM-мен бөліп, IP-жоспар кестесін жасаңыз (желі, маска, wildcard, шлюз, диапазон).</li><li><input type="checkbox">R1 интерфейстерін, хосттарды және серверді баптаңыз (DNS серверінің мекенжайын PC-ларға да беріңіз).</li><li><input type="checkbox">Барлық PC-дан SRV-DATA-ға ping жасаңыз.</li></ol>
+  <details open><summary>Дайын код</summary><pre>R1(config)# interface g0/0
+R1(config-if)# ip address &lt;gwStaff&gt; &lt;maskStaff&gt;
+R1(config-if)# no shutdown
+R1(config)# interface g0/1
+R1(config-if)# ip address &lt;gwGuest&gt; &lt;maskGuest&gt;
+R1(config-if)# no shutdown
+R1(config)# interface g0/2
+R1(config-if)# ip address &lt;gwSRV&gt; &lt;maskSRV&gt;
+R1(config-if)# no shutdown
+R1# show ip interface brief</pre></details>
+  <div class="ok"><strong>Дәлел:</strong> IP-жоспар (маска және wildcard-пен), show ip interface brief, ping нәтижелері.</div>
+</div>
+<div class="card">
+  <div class="h"><div class="n">2</div><h3>Деректер файлдарын құру және жариялау (HTTP) (20 мин)</h3><div class="sc">20 балл</div></div>
+  <p>SRV-DATA файл менеджерінде HTML деректер файлдарын өзіңіз құрып, PC браузерінен ашыңыз.</p>
+  <ol><li><input type="checkbox">SRV-DATA: Services &gt; HTTP &gt; On. Файл менеджерінде жаңа файл құрыңыз: <code>students.html</code> (5+ студент, кесте түрінде) және <code>subjects.html</code> (5+ пән).</li><li><input type="checkbox"><code>index.html</code> файлын өңдеп, екі файлға сілтеме қосыңыз.</li><li><input type="checkbox">PC-S1 браузерінен http://&lt;SRV_IP&gt;/students.html ашыңыз.</li><li><input type="checkbox">Файл атауын әдейі қате жазып (students.htm), нәтижені көрсетіңіз және себебін түсіндіріңіз.</li></ol>
+  <details open><summary>HTML үлгісі (&lt;…&gt; орнына өз деректеріңізді қойыңыз)</summary><pre>&lt;html&gt;&lt;body&gt;
+&lt;h2&gt;Студенттер тізімі&lt;/h2&gt;
+&lt;table border="1"&gt;
+&lt;tr&gt;&lt;th&gt;Аты-жөні&lt;/th&gt;&lt;th&gt;Бағасы&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;өз деректеріңіз&gt;&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;a href="index.html"&gt;Басты бет&lt;/a&gt;
+&lt;/body&gt;&lt;/html&gt;</pre></details>
+  <div class="ok"><strong>Дәлел:</strong> students.html, subjects.html және index.html мазмұны (файл менеджері), браузердегі 3 бет, students.htm қате беті.</div>
+</div>
+<div class="card">
+  <div class="h"><div class="n">3</div><h3>DNS: деректер порталына ат беру (15 мин)</h3><div class="sc">20 балл</div></div>
+  <p>IP-ның орнына оқылатын аттармен (files.school.local) файлдарға қол жеткізіңіз.</p>
+  <ol><li><input type="checkbox">SRV-DATA: Services &gt; DNS &gt; On; <code>files.school.local</code> A жазбасын SRV-DATA IP-на жасаңыз.</li><li><input type="checkbox">CNAME жазбасын <code>www.school.local</code> → <code>files.school.local</code> жасаңыз.</li><li><input type="checkbox">PC-S1 мен PC-G1-ден http://files.school.local/students.html ашыңыз және nslookup жасаңыз.</li><li><input type="checkbox">A жазбасын әдейі қате IP-ға ауыстырып, браузер мен nslookup нәтижесін көрсетіңіз, содан кейін түзетіңіз.</li></ol>
+  <details open><summary>Дайын код</summary><pre>PC&gt; nslookup files.school.local
+PC&gt; nslookup www.school.local
+PC&gt; ping files.school.local
+! Браузер: http://files.school.local/students.html
+! Server &gt; Services &gt; DNS &gt; Name / Type (A, CNAME) / Address</pre></details>
+  <div class="ok"><strong>Дәлел:</strong> DNS жазбалары, nslookup (A және CNAME), қате IP кезіндегі нәтиже және түзетілгенде жұмыс істеуі.</div>
+</div>
+<div class="card">
+  <div class="h"><div class="n">4</div><h3>Файлдарға қолжеткізуді шектеу (Extended ACL) (20 мин)</h3><div class="sc">20 балл</div></div>
+  <p>Staff HTTP, DNS және FTP қолданады; Guest тек DNS және HTTP. Басқасы жабық.</p>
+  <ol><li><input type="checkbox">Саясатты кестеге жазыңыз: 2 желі × (HTTP, FTP, DNS, ping).</li><li><input type="checkbox">ACL-ді SRV-DATA-ға қараған интерфейсте шығыс бағытта қолданыңыз (wildcard-ты өзіңіз есептеңіз).</li><li><input type="checkbox">Тексеру: Staff HTTP ✓ FTP ✓; Guest HTTP ✓ FTP ✗; DNS екеуіне ✓.</li><li><input type="checkbox">show access-lists counters-ті көрсетіп, ережелер реті мен жасырын deny-дің рөлін түсіндіріңіз.</li></ol>
+  <details open><summary>Дайын код</summary><pre>R1(config)# ip access-list extended DATA_ACCESS
+R1(config-ext-nacl)# permit udp any host &lt;SRV_IP&gt; eq 53
+R1(config-ext-nacl)# permit icmp any host &lt;SRV_IP&gt; echo
+R1(config-ext-nacl)# permit tcp &lt;Staff_net&gt; &lt;wcStaff&gt; host &lt;SRV_IP&gt; eq 80
+R1(config-ext-nacl)# permit tcp &lt;Staff_net&gt; &lt;wcStaff&gt; host &lt;SRV_IP&gt; eq 21
+R1(config-ext-nacl)# permit tcp &lt;Guest_net&gt; &lt;wcGuest&gt; host &lt;SRV_IP&gt; eq 80
+R1(config-ext-nacl)# deny ip any any log
+R1(config)# interface g0/2
+R1(config-if)# ip access-group DATA_ACCESS out
+R1# show access-lists DATA_ACCESS</pre></details>
+  <div class="ok"><strong>Дәлел:</strong> Саясат кестесі, 8 сынақтың нәтижесі (Staff/Guest × HTTP/FTP/DNS/ping) және show access-lists.</div>
+</div>
+<div class="card">
+  <div class="h"><div class="n">5</div><h3>Ақау іздеу: порталға кіру мүмкін емес (15 мин)</h3><div class="sc">15 балл</div></div>
+  <p>Жұбыңыз желіге бір ақау енгізеді (файл атауы, DNS A жазбасы, HTTP қызметі немесе ACL реті). Сіз белгісі бойынша табасыз.</p>
+  <ol><li><input type="checkbox">Ақаулар: 1) файл атауы/кеңейтімі қате, 2) DNS A жазбасы қате IP, 3) HTTP қызметі Off, 4) ACL-де deny ip any any бірінші тұр.</li><li><input type="checkbox">Белгіні (браузердегі қате, nslookup, ping нәтижесі) жазыңыз.</li><li><input type="checkbox">Кестені толтырыңыз: ақау → белгі → тексеру → түзету.</li><li><input type="checkbox">Түзеткен соң барлық ресурс қайта ашылатынын көрсетіңіз.</li></ol>
+  <details open><summary>Тексеру командалары</summary><pre>PC&gt; ping &lt;SRV_IP&gt;
+PC&gt; nslookup files.school.local
+R1# show access-lists DATA_ACCESS
+R1# show ip interface g0/2 | include access list
+! Серверде: Services &gt; HTTP / DNS күйі, файл тізімі</pre></details>
+  <div class="ok"><strong>Дәлел:</strong> 4 ақау бойынша кесте және түзетілген порталдың жұмысы.</div>
+</div>
+<div class="card">
+  <div class="h"><div class="n">6</div><h3>Журнал және жоба құрылымы (10 мин)</h3><div class="sc">10 балл</div></div>
+  <p>Жұмысты құжаттап, файл құрылымын қорытындылаңыз.</p>
+  <ol><li><input type="checkbox">URL журналын толтырыңыз: URL, кім ашады, күтілетін нәтиже, нақты нәтиже.</li><li><input type="checkbox">Файл атауының ережелерін жазыңыз: кіші әріп, кеңейтім, бос орынсыз (неге).</li><li><input type="checkbox">2 сөйлеммен: HTTP арқылы жарияланған файл мен FTP арқылы жүктелген файлдың айырмасы.</li></ol>
+  <details open><summary>Журнал үлгісі</summary><pre>URL                                    | Кім      | Күтілетін | Нақты
+http://files.school.local/students.html | PC-S1   | ашылады   |
+http://files.school.local/students.html | PC-G1   | ашылады   |
+ftp://files.school.local               | PC-G1   | жабық     |</pre></details>
+  <div class="ok"><strong>Дәлел:</strong> Толтырылған URL журналы және атау ережелері.</div>
+</div>
+<div class="card">
+  <div class="h"><div class="n">📊</div><h3>Бағалау критерийлері (100 балл)</h3></div>
+  <table>
+    <tr><th>Тапсырма</th><th>Дескриптор</th><th>Балл</th></tr>
+    <tr><td>1. Желіні құру</td><td>Топология, IP-жоспар (wildcard-пен), ping өтеді</td><td>15</td></tr>
+    <tr><td>2. HTML файлдары</td><td>3 файл құрылған, браузерде ашылады, қате атау талданған</td><td>20</td></tr>
+    <tr><td>3. DNS</td><td>A және CNAME жұмыс істейді, қате IP тәжірибесі талданған</td><td>20</td></tr>
+    <tr><td>4. ACL</td><td>Саясат дұрыс, 8 сынақ нәтижесі, ереже реті түсіндірілген</td><td>20</td></tr>
+    <tr><td>5. Ақау іздеу</td><td>Ақау тек белгілері бойынша табылып түзетілген</td><td>15</td></tr>
+    <tr><td>6. Журнал</td><td>URL журналы мен атау ережелері толық</td><td>10</td></tr>
+    <tr style="font-weight:800"><td colspan="2">Барлығы</td><td>100</td></tr>
+  </table>
+</div>
+
+<footer>06120100 – Есептеу техникасы және ақпараттық желілер | Желілік ортаны жобалау | Деректер файлын құру</footer>
+</div>
+</body>
+</html>
